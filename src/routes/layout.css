@@ -1,0 +1,194 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-gold-50: #fffbeb;
+  --color-gold-100: #fef3c7;
+  --color-gold-200: #fde68a;
+  --color-gold-300: #fcd34d;
+  --color-gold-400: #fbbf24;
+  --color-gold-500: #f59e0b;
+  --color-gold-600: #d97706;
+  --color-gold-700: #b45309;
+  --color-gold-800: #92400e;
+  --color-gold-900: #78350f;
+  
+  --color-mystic-dark: #0b0705;
+  --color-mystic-card: rgba(18, 11, 8, 0.7);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0b0705;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #d97706, #78350f);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #fbbf24;
+}
+
+/* Global resets and smooth scrolling */
+html {
+  scroll-behavior: smooth;
+  background-color: #0b0705;
+  color: #fffbeb;
+  font-family: 'Outfit', 'Inter', sans-serif;
+  overflow-x: hidden;
+}
+
+/* Glassmorphism Styles */
+.glass-panel {
+  background: rgba(15, 10, 8, 0.75);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(217, 119, 6, 0.15);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.6);
+}
+
+.glass-panel-light {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(217, 119, 6, 0.1);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.05);
+}
+
+.glass-card {
+  background: rgba(20, 14, 11, 0.45);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(217, 119, 6, 0.08);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(251, 191, 36, 0.4);
+  box-shadow: 0 12px 40px 0 rgba(217, 119, 6, 0.15);
+}
+
+/* Glowing text & shadows */
+.text-glow-gold {
+  text-shadow: 0 0 10px rgba(251, 191, 36, 0.4), 0 0 20px rgba(217, 119, 6, 0.2);
+}
+
+.glow-gold {
+  box-shadow: 0 0 20px 2px rgba(217, 119, 6, 0.25);
+}
+
+/* Cinematic Parallax & Animation Utilities */
+.parallax-bg {
+  transform: translateZ(-1px) scale(2);
+  z-index: -1;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes pulse-gold {
+  0%, 100% {
+    opacity: 0.2;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.4;
+    transform: scale(1.05);
+  }
+}
+
+.ambient-glow {
+  animation: pulse-gold 8s ease-in-out infinite;
+}
+
+/* Premium Heritage Full Background & Cinematic Effects */
+.premium-heritage-bg {
+  background: 
+    linear-gradient(
+      rgba(11, 7, 5, 0.45),
+      rgba(11, 7, 5, 0.55)
+    ),
+    url('/temple-panorama.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  width: 100vw;
+  height: 100vh;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+}
+
+.vignette-overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, transparent 40%, rgba(18, 9, 7, 0.85) 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.golden-light-ray {
+  position: absolute;
+  top: 0;
+  left: 15%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(105deg, rgba(244, 185, 66, 0.08) 0%, transparent 60%);
+  pointer-events: none;
+  z-index: 2;
+  mix-blend-mode: color-dodge;
+  filter: blur(50px);
+}
+
+.dust-particle-container {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  overflow: hidden;
+}
+
+.dust-particle {
+  position: absolute;
+  background: rgba(248, 231, 176, 0.35);
+  border-radius: 50%;
+  filter: blur(1px);
+  animation: float-dust infinite linear;
+}
+
+@keyframes float-dust {
+  0% {
+    transform: translateY(105vh) translateX(0) scale(1);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.6;
+  }
+  90% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateY(-5vh) translateX(60px) scale(0.6);
+    opacity: 0;
+  }
+}
